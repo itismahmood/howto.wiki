@@ -6,6 +6,8 @@ use full list: <br />
 privoxy, shadowsocks-libev <br />
 
 ss-local -c /etc/shadowsocks-libev/config.json <br />
+vim.tiny /etc/privoxy/config<br />
+forward-socks5 / 127.0.0.1:2080 . <br />
 
 dpkg -i google-chrome-stable_current_amd64.deb <br />
 
