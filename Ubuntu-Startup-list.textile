@@ -1,6 +1,8 @@
+<pre>
 apt-get update
 apt-get install docker.io mc vim.tiny net-tools
 apt-get install python2.7 python-setuptools
+
 
 usefull list:
 privoxy, shadowsocks-libev
@@ -17,3 +19,7 @@ dpkg -i google-chrome-stable_current_amd64.deb
 
 easy_install predictionio
 curl https://raw.githubusercontent.com/apache/spark/master/data/mllib/sample_movielens_data.txt --create-dirs -o data/sample_movielens_data.txt
+
+-- VNC Server
+docker run -d --restart=always --name vnc3 -p 6901:6901 -p 5901:5901 -e 'VNC_PW=MYPASS' -v /srv/docker/share:/file consol/ubuntu-xfce-vnc
+</pre>
