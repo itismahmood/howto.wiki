@@ -2,6 +2,9 @@ apt-get update <br />
 apt-get install docker.io mc vim.tiny <br />
 apt-get install python2.7 python-setuptools <br />
 
+use full list: <br />
+privoxy, shadowsocks <br />
+
 dpkg -i google-chrome-stable_current_amd64.deb <br />
 
 easy_install predictionio <br />
