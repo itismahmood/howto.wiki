@@ -1,5 +1,5 @@
 apt-get update <br />
-apt-get install docker.io mc vim.tiny <br />
+apt-get install docker.io mc vim.tiny net-tools <br />
 apt-get install python2.7 python-setuptools <br />
 
 use full list: <br />
