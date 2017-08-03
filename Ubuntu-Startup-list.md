@@ -2,8 +2,14 @@ apt-get update <br />
 apt-get install docker.io mc vim.tiny net-tools <br />
 apt-get install python2.7 python-setuptools <br />
 
-use full list: <br />
+usefull list: <br />
 privoxy, shadowsocks-libev <br />
+
+docker run --name=shadowsocksserver -d --restart=always\
+  --publish=1553:1443 \
+  --env='SS_SERVER_PORT=1443' \
+  --env='SS_PASSWORD=MYPASSWORD' \
+  dockerzone/shadowsocks-server:2.6.10 <br />
 
 ss-local -c /etc/shadowsocks-libev/config.json <br />
 vim.tiny /etc/privoxy/config<br />
