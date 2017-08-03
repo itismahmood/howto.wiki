@@ -3,7 +3,9 @@ apt-get install docker.io mc vim.tiny <br />
 apt-get install python2.7 python-setuptools <br />
 
 use full list: <br />
-privoxy, shadowsocks <br />
+privoxy, shadowsocks-libev <br />
+
+ss-local -c /etc/shadowsocks-libev/config.json <br />
 
 dpkg -i google-chrome-stable_current_amd64.deb <br />
 
