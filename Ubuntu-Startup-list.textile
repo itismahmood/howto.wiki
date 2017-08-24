@@ -1,8 +1,20 @@
 <pre>
 apt-get update
-apt-get install docker.io mc vim.tiny net-tools
+apt-get install mc vim.tiny net-tools iputils-ping git
 apt-get install python2.7 python-setuptools
 
+--hibernate s2disk
+apt install uswsusp
+findmnt -no SOURCE,UUID -T /mnt/4GiB.swap
+dpkg-reconfigure -pmedium uswsusp
+
+vim /root/s2disk.sh
+s2disk
+
+chmod +x /root/s2disk.sh
+at now +5 hours -f /root/s2disk.sh
+vim.tiny /etc/profile.d/00-aliases.sh
+alias vim='vim.tiny'
 
 usefull list:
 privoxy, shadowsocks-libev
@@ -33,5 +45,37 @@ apt install docker-ce
 
 curl -L https://github.com/docker/compose/releases/download/1.15.0/docker-compose-`uname -s`-`uname -m` > /usr/local/bin/docker-compose
 chmod +x /usr/local/bin/docker-compose
+
+docker build . --build-arg http_proxy="http://${myip}:8118" --build-arg https_proxy="http://${myip}:8118" -t itismahmoodlocal/predictionio
+git config --global user.email "itismahmood@gmail.com"
+git config --global user.name "Mahmood Aghapour"
+
+-- set up large file support for github
+https://git-lfs.github.com/
+wget https://github.com/git-lfs/git-lfs/releases/download/v2.2.1/git-lfs-linux-amd64-2.2.1.tar.gz
+tar -zxvf git-lfs-linux-amd64-2.2.1.tar.gz
+cd git-lfs-2.2.1/
+./install.sh
+git lfs install
+
+cd /srv/docker/itismahmood/
+git clone https://github.com/itismahmood/predictionio-base.git
+cd /srv/docker/itismahmood/predictionio-base
+git lfs track "*.tar.gz"
+git add .gitattributes
+git remote set-url origin git@github.com:itismahmood/predictionio-base.git
+git push origin
+
+git add .
+git commit -m "added big file PredictionIO-0.11.0-incubating.tar.gz"
+git push origin
+
+Set up GitHub push with SSH keys
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_rsa
+
+git add .
+git commit -m "add start-pio.sh"
+git push origin
 
 </pre>
