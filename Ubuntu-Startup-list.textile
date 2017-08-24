@@ -66,10 +66,6 @@ git add .gitattributes
 git remote set-url origin git@github.com:itismahmood/predictionio-base.git
 git push origin
 
-git add .
-git commit -m "added big file PredictionIO-0.11.0-incubating.tar.gz"
-git push origin
-
 Set up GitHub push with SSH keys
 eval "$(ssh-agent -s)"
 ssh-add ~/.ssh/id_rsa
