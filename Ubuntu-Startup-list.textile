@@ -1,9 +1,13 @@
 <pre>
+-- useful apts
 apt-get update
 apt-get install mc vim.tiny net-tools iputils-ping git
 apt-get install python2.7 python-setuptools
+apt-get install privoxy shadowsocks-libev chromium-browser
+vim.tiny /etc/profile.d/00-aliases.sh
+alias vim='vim.tiny'
 
---hibernate s2disk
+-- hibernate s2disk
 apt install uswsusp
 findmnt -no SOURCE,UUID -T /mnt/4GiB.swap
 dpkg-reconfigure -pmedium uswsusp
@@ -13,21 +17,17 @@ s2disk
 
 chmod +x /root/s2disk.sh
 at now +5 hours -f /root/s2disk.sh
-vim.tiny /etc/profile.d/00-aliases.sh
-alias vim='vim.tiny'
 
-usefull list:
-privoxy, shadowsocks-libev
-
+-- ss service with dokcer
 docker run --name=shadowsocksserver -d --restart=always \
   --publish=PORT:1443 --env='SS_SERVER_PORT=1443' --env='SS_PASSWORD=MYPASSWORD' \
   dockerzone/shadowsocks-server:latest
-
+-- ss client
 ss-local -c /etc/shadowsocks-libev/config.json
 vim.tiny /etc/privoxy/config
 forward-socks5 / 127.0.0.1:2080 .
 
-dpkg -i google-chrome-stable_current_amd64.deb
+-- dpkg -i google-chrome-stable_current_amd64.deb
 
 easy_install predictionio
 curl https://raw.githubusercontent.com/apache/spark/master/data/mllib/sample_movielens_data.txt --create-dirs -o data/sample_movielens_data.txt
@@ -47,6 +47,8 @@ curl -L https://github.com/docker/compose/releases/download/1.15.0/docker-compos
 chmod +x /usr/local/bin/docker-compose
 
 docker build . --build-arg http_proxy="http://${myip}:8118" --build-arg https_proxy="http://${myip}:8118" -t itismahmoodlocal/predictionio
+
+-- git 
 git config --global user.email "itismahmood@gmail.com"
 git config --global user.name "Mahmood Aghapour"
 
