@@ -9,3 +9,18 @@ ef:
          ef dbcontext info
          ef dbcontext list
          ef dbcontext scaffold
+
+enabling ef migration:
+  public class DesignTimeDbContextFactory : IDesignTimeDbContextFactory<BillingDBContext>
+    {
+        public BillingDBContext CreateDbContext(string[] args)
+        {
+            IConfigurationRoot configuration = new ConfigurationBuilder()
+                .SetBasePath(Directory.GetCurrentDirectory())
+                .AddJsonFile("appsettings.json")
+                .Build();
+
+            var connectionString = configuration.GetConnectionString("DefaultConnection");
+            return new BillingDBContext(connectionString);
+        }
+    }
