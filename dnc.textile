@@ -1,82 +1,82 @@
 <pre>
-ef:    
-         dotnet ef migrations add InitialCreate    
-         dotnet ef migrations list    
-         dotnet ef migrations script    
-     
-         dotnet ef database update    
-         dotnet ef database drop    
-    
-         ef dbcontext info    
-         ef dbcontext list    
-         ef dbcontext scaffold    
-   
-enabling ef migration:   
-  public class DesignTimeDbContextFactory : IDesignTimeDbContextFactory<BillingDBContext>   
-    {   
-        public BillingDBContext CreateDbContext(string[] args)   
-        {   
-            IConfigurationRoot configuration = new ConfigurationBuilder()   
-                .SetBasePath(Directory.GetCurrentDirectory())   
-                .AddJsonFile("appsettings.json")   
-                .Build();   
-   
-            var connectionString = configuration.GetConnectionString("DefaultConnection");   
-            return new BillingDBContext(connectionString);   
-        }   
-    }   
-   
-publish:   
-dotnet publish -o publish   
-   
-cat /etc/nginx/conf.d/api_azartel.conf   
-server {   
-  listen 80;   
-  server_name api.azartel.ir;   
-  location / {   
-    proxy_pass http://localhost:5000;   
-    proxy_http_version 1.1;   
-    proxy_set_header Upgrade $http_upgrade;   
-    proxy_set_header Connection keep-alive;   
-    proxy_set_header Host $host;   
-    proxy_cache_bypass $http_upgrade;   
-  }   
-}   
-   
-cat /etc/systemd/system/netsim-api.service   
-[Unit]   
-Description=NetSIM .NET Web API Application   
-   
-[Service]   
-WorkingDirectory=/var/www/api/api1/srv1   
-ExecStart=/usr/bin/dotnet /var/www/api/api1/srv1/srv1.Web.API.dll   
-Restart=always   
-RestartSec=10  # Restart service after 10 seconds if dotnet service crashes   
-SyslogIdentifier=dotnet-srv1   
-User=user1   
-Environment=ASPNETCORE_ENVIRONMENT=Production   
-   
-[Install]   
-WantedBy=multi-user.target   
-   
-docker:   
-https//github.com/sesispla/docker-nginx-kestrel.git   
-docker-compose.yml   
-version: '2'   
-services:   
-  core-app:   
-    build: ./dotnet   
-  nginx:   
-    build: ./nginx   
-    container_name: core-app.local   
-    ports:   
-      - "80:80"   
-      - "443:443"   
-    depends_on:   
-      - core-app   
-    links:   
-      - core-app   
-   
-docker-compose up -d --scale core-app=1   
-   
+ef:
+         dotnet ef migrations add InitialCreate
+         dotnet ef migrations list
+         dotnet ef migrations script
+
+         dotnet ef database update
+         dotnet ef database drop
+
+         ef dbcontext info
+         ef dbcontext list
+         ef dbcontext scaffold
+
+enabling ef migration:
+  public class DesignTimeDbContextFactory : IDesignTimeDbContextFactory<BillingDBContext>
+    {
+        public BillingDBContext CreateDbContext(string[] args)
+        {
+            IConfigurationRoot configuration = new ConfigurationBuilder()
+                .SetBasePath(Directory.GetCurrentDirectory())
+                .AddJsonFile("appsettings.json")
+                .Build();
+
+            var connectionString = configuration.GetConnectionString("DefaultConnection");
+            return new BillingDBContext(connectionString);
+        }
+    }
+
+publish:
+dotnet publish -o publish
+
+cat /etc/nginx/conf.d/api_azartel.conf
+server {
+  listen 80;
+  server_name api.azartel.ir;
+  location / {
+    proxy_pass http://localhost:5000;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection keep-alive;
+    proxy_set_header Host $host;
+    proxy_cache_bypass $http_upgrade;
+  }
+}
+
+cat /etc/systemd/system/netsim-api.service
+[Unit]
+Description=NetSIM .NET Web API Application
+
+[Service]
+WorkingDirectory=/var/www/api/api1/srv1
+ExecStart=/usr/bin/dotnet /var/www/api/api1/srv1/srv1.Web.API.dll
+Restart=always
+RestartSec=10  # Restart service after 10 seconds if dotnet service crashes
+SyslogIdentifier=dotnet-srv1
+User=user1
+Environment=ASPNETCORE_ENVIRONMENT=Production
+
+[Install]
+WantedBy=multi-user.target
+
+docker:
+https//github.com/sesispla/docker-nginx-kestrel.git
+docker-compose.yml
+version: '2'
+services:
+  core-app:
+    build: ./dotnet
+  nginx:
+    build: ./nginx
+    container_name: core-app.local
+    ports:
+      - "80:80"
+      - "443:443"
+    depends_on:
+      - core-app
+    links:
+      - core-app
+
+docker-compose up -d --scale core-app=1
+
 </pre>
