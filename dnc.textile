@@ -1,3 +1,4 @@
+<pre>
 ef:    
          dotnet ef migrations add InitialCreate    
          dotnet ef migrations list    
@@ -78,4 +79,4 @@ services:
    
 docker-compose up -d --scale core-app=1   
    
-  
+</pre>
