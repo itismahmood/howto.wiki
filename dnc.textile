@@ -29,10 +29,10 @@ enabling ef migration:
 publish:
 dotnet publish -o publish
 
-cat /etc/nginx/conf.d/api_azartel.conf
+cat /etc/nginx/conf.d/api_srv1.conf
 server {
   listen 80;
-  server_name api.azartel.ir;
+  server_name api.srv1.ir;
   location / {
     proxy_pass http://localhost:5000;
     proxy_http_version 1.1;
@@ -42,6 +42,36 @@ server {
     proxy_cache_bypass $http_upgrade;
   }
 }
+
+[root@shop conf.d]# cat shop_srv1.conf
+  server {
+    listen            80;
+    server_name       shop.srv1.ir;
+
+    root /var/www/shop;
+    add_header "X-UA-Compatible" "IE=Edge,chrome=1";
+
+    location ~ ^/(scripts|styles)/(.*)$ {
+      root .tmp/;
+      error_page 404 =200 @asset_pass;
+      try_files $uri =404;
+      break;
+    }
+
+    location @asset_pass {
+      root assets/;
+      try_files $uri =404;
+    }
+
+    location / {
+      expires -1;
+      add_header Pragma "no-cache";
+      add_header Cache-Control "no-store, no-cache, must-revalicate, post-check=0 pre-check=0";
+      #root /;
+      try_files $uri $uri/ /index.html =404;
+      break;
+    }
+  }
 
 cat /etc/systemd/system/srv1-api.service
 [Unit]
