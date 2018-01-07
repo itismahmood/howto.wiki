@@ -43,9 +43,9 @@ server {
   }
 }
 
-cat /etc/systemd/system/netsim-api.service
+cat /etc/systemd/system/srv1-api.service
 [Unit]
-Description=NetSIM .NET Web API Application
+Description=SRV1 .NET Web API Application
 
 [Service]
 WorkingDirectory=/var/www/api/api1/srv1
