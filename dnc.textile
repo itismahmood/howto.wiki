@@ -43,7 +43,7 @@ server {
   }
 }
 
-[root@shop conf.d]# cat shop_srv1.conf
+cat /etc/nginx/conf.d/shop_srv1.conf
   server {
     listen            80;
     server_name       shop.srv1.ir;
