@@ -27,4 +27,7 @@ docker run -v $OVPN_DATA:/etc/openvpn --rm -it kylemanna/openvpn easyrsa build-c
 docker run -v $OVPN_DATA:/etc/openvpn --rm kylemanna/openvpn ovpn_getclient 4rasa > 4rasa.ovpn
 
 https://github.com/vimagick/dockerfiles/tree/master/youtube/youtube-worker
+
+PREVENTING MULTIPLE INSTANCES OF A SCRIPT FROM RUNNING USING FLOCK
+* * * * * flock -n /var/run/getcdrs_lock /file/cdr/getcdrs.sh
 </pre>
