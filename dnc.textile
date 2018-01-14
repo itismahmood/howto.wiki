@@ -10,6 +10,8 @@ ef:
          ef dbcontext info
          ef dbcontext list
          ef dbcontext scaffold
+         dotnet ef dbcontext scaffold "Server=localhost;port=3306X;database=XXXXdb;uid=USER;pwd=PWD;" "Pomelo.EntityFrameworkCore.MySql" --data-annotations --use-database-names --output-dir ../db/olddb
+
 
 enabling ef migration:
   public class DesignTimeDbContextFactory : IDesignTimeDbContextFactory<BillingDBContext>
