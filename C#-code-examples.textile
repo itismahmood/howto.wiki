@@ -9,6 +9,7 @@ public static string CalcFileMD5sum(string filename)
 		}
 	}
 }
+
 public static string CalcStringMD5sum(string str)
 {
 	using (var md5 = MD5.Create())
@@ -16,4 +17,13 @@ public static string CalcStringMD5sum(string str)
 		return BitConverter.ToString(md5.ComputeHash(Encoding.ASCII.GetBytes(str))).Replace("-", "‌​").ToLower();
 	}
 }
+
+System.IO.StreamReader file = new System.IO.StreamReader(@"c:\test.txt");  
+while((line = file.ReadLine()) != null)  
+{  
+    System.Console.WriteLine (line);  
+    counter++;  
+}  
+file.Close();  
+
 </pre>
