@@ -1,4 +1,11 @@
 <pre>
+
+sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc
+sudo sh -c 'echo -e "[packages-microsoft-com-prod]\nname=packages-microsoft-com-prod \nbaseurl=https://packages.microsoft.com/yumrepos/microsoft-rhel7.3-prod\nenabled=1\ngpgcheck=1\ngpgkey=https://packages.microsoft.com/keys/microsoft.asc" > /etc/yum.repos.d/dotnetdev.repo'
+yum update
+yum install libunwind libicu
+yum install dotnet-sdk-2.0.0
+
 ef:
          dotnet ef migrations add InitialCreate
          dotnet ef migrations list
