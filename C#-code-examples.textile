@@ -1,0 +1,19 @@
+<pre>
+        public static string CalcFileMD5sum(string filename)
+        {
+            using (var md5 = MD5.Create())
+            {
+                using (var stream = File.OpenRead(filename))
+                {
+                    return BitConverter.ToString(md5.ComputeHash(stream)).Replace("-", "‌​").ToLower();
+                }
+            }
+        }
+        public static string CalcStringMD5sum(string str)
+        {
+            using (var md5 = MD5.Create())
+            {
+                return BitConverter.ToString(md5.ComputeHash(Encoding.ASCII.GetBytes(str))).Replace("-", "‌​").ToLower();
+            }
+        }
+</pre>
