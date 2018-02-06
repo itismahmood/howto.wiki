@@ -30,4 +30,8 @@ https://github.com/vimagick/dockerfiles/tree/master/youtube/youtube-worker
 
 PREVENTING MULTIPLE INSTANCES OF A SCRIPT FROM RUNNING USING FLOCK
 * * * * * flock -n /var/run/getcdrs_lock /file/cdr/getcdrs.sh
+
+SELECT DISTINCT process.name, listening.port, process.pid, listening.address FROM processes AS process JOIN listening_ports AS listening ON process.pid = listening.pid WHERE 1;
+
+
 </pre>
