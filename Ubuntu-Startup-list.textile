@@ -76,4 +76,21 @@ git add .
 git commit -m "add start-pio.sh"
 git push origin
 
+
+privoxy conf:
+on lin:
+isten-address 127.0.0.1:8118
+forward-socks5 / 127.0.0.1:2080 .
+
+on win:
+listen-address 127.0.0.1:8118
+toggle 0
+logfile ss_privoxy.log
+show-on-task-bar 0
+activity-animation 0
+forward-socks5 / 127.0.0.1:2080 .
+hide-console
 </pre>
+
+
+
